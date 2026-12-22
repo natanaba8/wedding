@@ -17,7 +17,7 @@ header('Cache-Control: no-store');
 $token = (string)($_GET['t'] ?? '');
 $guest = null;
 if (preg_match('/^[a-f0-9]{32}$/', $token)) {
-    $stmt = db()->prepare('SELECT id, name, downloaded_at FROM guests WHERE token = ?');
+    $stmt = db()->prepare('SELECT id, name, companions, downloaded_at FROM guests WHERE token = ?');
     $stmt->execute([$token]);
     $guest = $stmt->fetch() ?: null;
 }
@@ -46,6 +46,9 @@ page_start($confirmed ? t('verified') : t('not_verified'), '', 'verify');
             <div class="ticket-body">
                 <p class="badge badge-ok verify-big"><span class="badge-check">✓</span> <?= e(t('verified')) ?></p>
                 <h2 class="ticket-name verify-name"><?= e($guest['name']) ?></h2>
+                <?php foreach (array_filter(array_map('trim', explode("\n", (string)$guest['companions']))) as $person): ?>
+                    <p class="pass-name"><?= e($person) ?></p>
+                <?php endforeach; ?>
                 <p class="lead verify-sub"><?= e(t('verify_invited')) ?></p>
                 <?php if ($when): ?>
                     <p class="meta"><?= e(fmt_datetime($when)) ?></p>

@@ -2,7 +2,6 @@
     'use strict';
 
     var S = (window.I18N && window.I18N.strings) || {};
-    var LANG = (window.I18N && window.I18N.lang) || 'en';
 
     /* ---------- Countdown ---------- */
     var cd = document.querySelector('[data-countdown]');
@@ -70,10 +69,8 @@
             // form.name is the form's own property, so read the inputs through form.elements
             var name = form.elements.namedItem('name').value.trim();
             var phone = form.elements.namedItem('phone').value.trim();
-            var address = form.elements.namedItem('address').value.trim();
             if (name.length < 2) { return showError(S.err_name); }
             if (phone.replace(/\D/g, '').length < 8) { return showError(S.err_phone); }
-            if (address.length < 5) { return showError(S.err_address); }
 
             submitBtn.disabled = true;
             submitBtn.textContent = S.please_wait;
@@ -145,8 +142,33 @@
                 .catch(function () { /* the pass still downloaded; try again later */ });
         };
 
+        // Shrinks the font until the text fits the width.
+        var fitText = function (ctx, text, maxWidth, size, weight, family, x, y) {
+            var s = size;
+            ctx.font = (weight ? weight + ' ' : '') + s + 'px ' + family;
+            while (ctx.measureText(text).width > maxWidth && s > 18) {
+                s -= 2;
+                ctx.font = (weight ? weight + ' ' : '') + s + 'px ' + family;
+            }
+            ctx.fillText(text, x, y);
+        };
+
         var buildPassImage = function () {
-            var W = 900, H = 1240;
+            var W = 900;
+            var names = [passSection.getAttribute('data-guest')]
+                .concat((passSection.getAttribute('data-companions') || '')
+                    .split('\n')
+                    .map(function (n) { return n.trim(); })
+                    .filter(function (n) { return n !== ''; }));
+
+            // Layout: the height grows with the number of names.
+            var namesTop = 370;
+            var lineH = 52;
+            var afterNames = namesTop + names.length * lineH + 20;
+            var qrSize = 380;
+            var qrTop = afterNames + 110;
+            var H = qrTop + qrSize + 150;
+
             var c = document.createElement('canvas');
             c.width = W; c.height = H;
             var ctx = c.getContext('2d');
@@ -177,40 +199,36 @@
             ctx.font = 'bold 26px ' + fontStack;
             ctx.fillText(S.pass_canvas_title || 'ENTRY PASS', W / 2, 270);
 
-            // guest name
+            // attending names
+            ctx.fillStyle = '#66766f';
+            ctx.font = '24px ' + fontStack;
+            ctx.fillText(S.pass_attending || 'Attending', W / 2, 330 + 26);
+
             ctx.fillStyle = '#0d4a3d';
-            fitText(ctx, passSection.getAttribute('data-guest'), W - 120, 64, 'bold', fontStack, W / 2, 380);
+            names.forEach(function (n, i) {
+                fitText(ctx, n, W - 120, i === 0 ? 46 : 38, i === 0 ? 'bold' : '', fontStack,
+                    W / 2, namesTop + i * lineH + lineH / 2);
+            });
 
             // date and venue
             ctx.fillStyle = '#1f2d28';
-            fitText(ctx, passSection.getAttribute('data-date'), W - 120, 28, '', fontStack, W / 2, 440);
-            fitText(ctx, passSection.getAttribute('data-venue'), W - 120, 28, 'bold', fontStack, W / 2, 484);
+            fitText(ctx, passSection.getAttribute('data-date') || '', W - 120, 28, '', fontStack, W / 2, afterNames + 30);
+            fitText(ctx, passSection.getAttribute('data-venue') || '', W - 120, 28, 'bold', fontStack, W / 2, afterNames + 72);
 
             // QR code
             var qrSrc = qrBox.querySelector('canvas') || qrBox.querySelector('img');
-            var size = 480, x = (W - size) / 2, y = 530;
+            var x = (W - qrSize) / 2, y = qrTop;
             ctx.fillStyle = '#ffffff';
-            ctx.fillRect(x - 20, y - 20, size + 40, size + 40);
+            ctx.fillRect(x - 20, y - 20, qrSize + 40, qrSize + 40);
             ctx.strokeStyle = '#e7dcc0';
             ctx.lineWidth = 2;
-            ctx.strokeRect(x - 20, y - 20, size + 40, size + 40);
-            if (qrSrc) { ctx.drawImage(qrSrc, x, y, size, size); }
+            ctx.strokeRect(x - 20, y - 20, qrSize + 40, qrSize + 40);
+            if (qrSrc) { ctx.drawImage(qrSrc, x, y, qrSize, qrSize); }
 
             ctx.fillStyle = '#66766f';
             ctx.font = '26px ' + fontStack;
-            ctx.fillText(S.pass_canvas_note || 'Scan at the entrance', W / 2, 1120);
+            ctx.fillText(S.pass_canvas_note || 'Scan at the entrance', W / 2, H - 90);
             return c;
-        };
-
-        // Shrinks the font until the text fits the width.
-        var fitText = function (ctx, text, maxWidth, size, weight, family, x, y) {
-            var s = size;
-            ctx.font = (weight ? weight + ' ' : '') + s + 'px ' + family;
-            while (ctx.measureText(text).width > maxWidth && s > 18) {
-                s -= 2;
-                ctx.font = (weight ? weight + ' ' : '') + s + 'px ' + family;
-            }
-            ctx.fillText(text, x, y);
         };
 
         downloadBtn.addEventListener('click', function () {

@@ -17,7 +17,7 @@ define('APP_TIMEZONE', 'UTC');
 // The account is created the first time the site runs. After you log in,
 // change the password from Admin > Change password.
 define('ADMIN_DEFAULT_USERNAME', 'weddingadmin');
-define('ADMIN_DEFAULT_PASSWORD', 'HNPQyBSs3F5hXJj#Lx');
+define('ADMIN_DEFAULT_PASSWORD', 'F2PafRuoBGn8EsqfJCtA#7');
 
 // SQLite database file (created automatically). Keep it outside the public
 // web root if you can; the data/ folder is also blocked by .htaccess.

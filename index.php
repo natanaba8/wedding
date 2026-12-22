@@ -87,9 +87,9 @@ page_start(
                 <p class="hint"><?= e(t('hint_phone')) ?></p>
             </label>
             <label class="field">
-                <span><?= e(t('label_address')) ?></span>
-                <textarea name="address" maxlength="200" rows="2" required autocomplete="street-address"></textarea>
-                <p class="hint"><?= e(t('hint_address')) ?></p>
+                <span><?= e(t('label_companions')) ?></span>
+                <textarea name="companions" maxlength="1000" rows="3" placeholder="Fatima Ahmed&#10;Yusuf Ali"></textarea>
+                <p class="hint"><?= e(t('hint_companions')) ?></p>
             </label>
             <p class="form-error" role="alert" hidden></p>
             <button class="btn btn-primary btn-block" type="submit"><?= e(t('rsvp_button')) ?></button>

@@ -124,6 +124,74 @@ html[lang="am"] .countdown span { letter-spacing: 0; text-transform: none; font-
 .pass-note { font-size: clamp(16px, 4vw, 18px); color: var(--muted); margin: 6px auto 0; max-width: 460px; }
 .pass-section .btn-primary { width: min(100%, 360px); }
 
+/* ---------- Entry pass (ticket page), layout v2 ---------- */
+.pass-section {
+    padding: clamp(24px, 5vw, 34px) clamp(16px, 5vw, 28px);
+    text-align: center;
+}
+.pass-section .pass-title { margin: 0 0 16px; font-size: clamp(22px, 5.5vw, 26px); }
+.pass-ticket {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 22px 18px 18px;
+    background: #fff;
+    border: 1px solid var(--gold-2);
+    border-radius: 16px;
+    box-shadow: 0 14px 30px -22px rgba(13, 74, 61, .7);
+}
+#qr-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+#qr-box img, #qr-box canvas {
+    display: block;
+    width: min(220px, 62vw) !important;
+    height: auto !important;
+}
+.pass-people {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+}
+.pass-label {
+    font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 6px;
+}
+.pass-names { list-style: none; margin: 0; padding: 0; }
+.pass-names li {
+    font-size: clamp(18px, 4.6vw, 21px);
+    color: var(--ink);
+    padding: 5px 0;
+    overflow-wrap: anywhere;
+}
+.pass-names li + li { border-top: 1px solid #f0e8d2; }
+.pass-names .pass-primary {
+    font-size: clamp(22px, 5.8vw, 27px);
+    font-weight: 700;
+    color: var(--emerald);
+}
+.pass-section .pass-note {
+    max-width: 420px;
+    margin: 16px auto 14px;
+    font-size: clamp(16px, 4vw, 18px);
+    color: var(--muted);
+}
+.pass-download { width: min(100%, 340px); }
+.pass-name { font-size: 20px; margin: 4px 0; overflow-wrap: anywhere; }
+
 /* ---------- Badges ---------- */
 .badge-warn { background: #fdf4e0; color: #7a5a14; border: 1px solid #ecd49a; }
 .badge { max-width: 100%; flex-wrap: wrap; justify-content: center; text-align: center; }

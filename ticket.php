@@ -8,7 +8,7 @@ require __DIR__ . '/includes/invitation.php';
 $token = (string)($_GET['t'] ?? '');
 $guest = null;
 if (preg_match('/^[a-f0-9]{32}$/', $token)) {
-    $stmt = db()->prepare('SELECT name, token, downloaded_at FROM guests WHERE token = ?');
+    $stmt = db()->prepare('SELECT name, token, companions, downloaded_at FROM guests WHERE token = ?');
     $stmt->execute([$token]);
     $guest = $stmt->fetch() ?: null;
 }
@@ -22,6 +22,7 @@ $verifyUrl  = app_url('verify.php?t=' . $guest['token']);
 $when       = wedding_datetime();
 $confirmed  = !empty($guest['downloaded_at']);
 $couple     = content('groom_name') . ' & ' . content('bride_name');
+$companions = array_values(array_filter(array_map('trim', explode("\n", (string)$guest['companions']))));
 
 page_start(t('ticket_title'), '', 'ticket');
 ?>
@@ -35,33 +36,43 @@ page_start(t('ticket_title'), '', 'ticket');
             <span id="status-text"><?= e(t($confirmed ? 'status_confirmed' : 'status_pending')) ?></span>
         </div>
 
-        <!-- Full invitation text -->
-        <?php invitation_sections(); ?>
-
-        <!-- QR pass: comes after the full text -->
+        <!-- Entry pass: QR code and names, shown before the full text -->
         <section class="section pass-section" id="pass"
             data-token="<?= e($guest['token']) ?>"
             data-endpoint="<?= e(app_url('api/download.php')) ?>"
             data-guest="<?= e($guest['name']) ?>"
+            data-companions="<?= e(implode("\n", $companions)) ?>"
             data-couple="<?= e($couple) ?>"
             data-date="<?= e($when ? fmt_datetime($when) : '') ?>"
             data-venue="<?= e(content('venue_name')) ?>">
-            <p class="meta" style="margin-top:0"><?= e(t('attending')) ?></p>
-            <h2 class="ticket-name"><?= e($guest['name']) ?></h2>
-            <p class="badge badge-ok"><span class="badge-check">✓</span> <?= e(t('attending')) ?></p>
 
             <h2 class="pass-title"><?= e(t('pass_section_title')) ?></h2>
-            <div id="qr-box" aria-label="<?= e(t('pass_section_title')) ?>">
-                <noscript><p class="meta"><?= e(t('no_js')) ?></p></noscript>
+
+            <div class="pass-ticket">
+                <div id="qr-box" aria-label="<?= e(t('pass_section_title')) ?>">
+                    <noscript><p class="meta"><?= e(t('no_js')) ?></p></noscript>
+                </div>
+
+                <div class="pass-people">
+                    <p class="pass-label"><?= e(t('pass_attending')) ?></p>
+                    <ul class="pass-names">
+                        <li class="pass-primary"><?= e($guest['name']) ?></li>
+                        <?php foreach ($companions as $person): ?>
+                            <li><?= e($person) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
             </div>
+
             <p class="pass-note"><?= e(t('pass_note')) ?></p>
 
-            <div class="btn-row">
-                <button class="btn btn-primary" type="button" id="download-pass">
-                    <?= e(t($confirmed ? 'download_again' : 'download_pass')) ?>
-                </button>
-            </div>
+            <button class="btn btn-primary pass-download" type="button" id="download-pass">
+                <?= e(t($confirmed ? 'download_again' : 'download_pass')) ?>
+            </button>
         </section>
+
+        <!-- Full invitation text -->
+        <?php invitation_sections(); ?>
     </article>
 </main>
 <?php

@@ -84,6 +84,10 @@ function init_schema(PDO $pdo): void
     if (!in_array('downloaded_at', $columns, true)) {
         $pdo->exec('ALTER TABLE guests ADD COLUMN downloaded_at TEXT NULL');
     }
+    if (!in_array('companions', $columns, true)) {
+        // Names of the other people attending with the guest, one per line.
+        $pdo->exec('ALTER TABLE guests ADD COLUMN companions TEXT NOT NULL DEFAULT \'\'');
+    }
 
     // Insert default settings only where they do not exist yet.
     $stmt = $pdo->prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)');

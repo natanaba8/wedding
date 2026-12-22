@@ -45,10 +45,10 @@ function page_end(string $scripts = ''): void
 function i18n_script(): string
 {
     $keys = [
-        'please_wait', 'err_name', 'err_phone', 'err_address', 'err_network', 'err_generic',
+        'please_wait', 'err_name', 'err_phone', 'err_companion', 'err_network', 'err_generic',
         'rsvp_button', 'download_pass', 'download_again', 'status_confirmed', 'pass_saved',
         'countdown_done', 'days', 'hours', 'minutes', 'seconds', 'pass_canvas_title',
-        'pass_canvas_note', 'attending', 'wedding_of',
+        'pass_canvas_note', 'attending', 'pass_attending', 'wedding_of',
     ];
     $strings = [];
     foreach ($keys as $k) {

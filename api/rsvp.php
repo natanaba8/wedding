@@ -36,10 +36,22 @@ if ($phone === null) {
     json_response(422, ['ok' => false, 'error' => t('err_phone')]);
 }
 
-$address = trim(preg_replace('/\s+/u', ' ', (string)($_POST['address'] ?? '')) ?? '');
-if (mb_strlen($address) < 5 || mb_strlen($address) > 200) {
-    json_response(422, ['ok' => false, 'error' => t('err_address')]);
+// Other people attending with the guest: one name per line, optional, up to 10.
+$companions = [];
+foreach (preg_split('/\r\n|\r|\n/', (string)($_POST['companions'] ?? '')) ?: [] as $line) {
+    $line = trim(preg_replace('/\s+/u', ' ', $line) ?? '');
+    if ($line === '') {
+        continue;
+    }
+    if (mb_strlen($line) < 2 || mb_strlen($line) > 80) {
+        json_response(422, ['ok' => false, 'error' => t('err_companion')]);
+    }
+    $companions[] = $line;
 }
+if (count($companions) > 10) {
+    json_response(422, ['ok' => false, 'error' => t('err_companion')]);
+}
+$companionsText = implode("\n", $companions);
 
 $pdo = db();
 
@@ -58,9 +70,9 @@ if ($existing !== false) {
 
 $token = random_token();
 $stmt  = $pdo->prepare(
-    'INSERT INTO guests (name, phone, address, token, created_at) VALUES (?, ?, ?, ?, ?)'
+    'INSERT INTO guests (name, phone, companions, token, created_at) VALUES (?, ?, ?, ?, ?)'
 );
-$stmt->execute([$name, $phone, $address, $token, date('Y-m-d H:i:s')]);
+$stmt->execute([$name, $phone, $companionsText, $token, date('Y-m-d H:i:s')]);
 
 json_response(201, [
     'ok'       => true,

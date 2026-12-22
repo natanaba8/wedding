@@ -42,7 +42,7 @@ $totals = $pdo->query(
 
 if ($q !== '') {
     $stmt = $pdo->prepare(
-        'SELECT * FROM guests WHERE name LIKE ? OR phone LIKE ? OR address LIKE ? ORDER BY created_at DESC'
+        'SELECT * FROM guests WHERE name LIKE ? OR phone LIKE ? OR companions LIKE ? ORDER BY created_at DESC'
     );
     $like = '%' . $q . '%';
     $stmt->execute([$like, $like, $like]);
@@ -99,7 +99,7 @@ admin_start('Guests', 'dashboard');
         <h2 style="margin:0">Guests (<?= count($guests) ?>)</h2>
         <div class="toolbar-actions">
             <form method="get" action="" class="search-form">
-                <input type="search" name="q" value="<?= e($q) ?>" placeholder="Search name, phone or address">
+                <input type="search" name="q" value="<?= e($q) ?>" placeholder="Search name or phone">
                 <button class="btn btn-small btn-outline" type="submit">Search</button>
             </form>
             <a class="btn btn-small btn-primary" href="<?= e(app_url('admin/export.php')) ?>">Export CSV</a>
@@ -113,7 +113,7 @@ admin_start('Guests', 'dashboard');
                     <th>#</th>
                     <th>Name</th>
                     <th>Phone</th>
-                    <th>Address</th>
+                    <th>Attending with</th>
                     <th>Registered</th>
                     <th>Pass</th>
                     <th>Check-in</th>
@@ -130,7 +130,7 @@ admin_start('Guests', 'dashboard');
                     <td data-label="#"><?= count($guests) - $i ?></td>
                     <td data-label="Name"><strong><?= e($g['name']) ?></strong></td>
                     <td data-label="Phone"><?= e('+' . $g['phone']) ?></td>
-                    <td data-label="Address" class="wrap-cell"><?= e($g['address'] !== '' ? $g['address'] : '—') ?></td>
+                    <td data-label="Attending with" class="wrap-cell"><?= $g['companions'] !== '' ? nl2br(e($g['companions'])) : '—' ?></td>
                     <td data-label="Registered"><?= e($g['created_at']) ?></td>
                     <td data-label="Pass">
                         <?php if (!empty($g['downloaded_at'])): ?>
