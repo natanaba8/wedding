@@ -1,0 +1,253 @@
+/* ==========================================================
+   Responsive layer, Amharic font, and new components.
+   Loaded after style.css.
+   ========================================================== */
+
+/* ---------- Fluid sizing ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+    font-size: clamp(17px, 1.1vw + 14px, 20px);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+.wrap { padding: clamp(12px, 3vw, 28px) clamp(12px, 4vw, 16px) 40px; max-width: 680px; }
+.names { font-size: clamp(38px, 9vw, 60px); }
+.names .name-part { display: inline-block; overflow-wrap: anywhere; }
+.bismillah { font-size: clamp(22px, 5vw, 32px); }
+.greeting { font-size: clamp(18px, 4vw, 24px); }
+.section { padding: clamp(24px, 5vw, 36px) clamp(18px, 5vw, 28px); }
+.hero { padding: clamp(36px, 8vw, 56px) clamp(18px, 5vw, 28px) clamp(30px, 6vw, 42px); }
+.verse, .dua-text { font-size: clamp(20px, 4.5vw, 27px); line-height: 1.9; }
+.event-date { font-size: clamp(20px, 4.6vw, 27px); }
+.venue-name { font-size: clamp(20px, 4.2vw, 25px); }
+
+img, video, iframe, svg { max-width: 100%; }
+
+/* ---------- Language switch (fixed corner) ---------- */
+.lang-switch {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    right: 12px;
+    z-index: 60;
+}
+.lang-switch a {
+    display: inline-block;
+    background: rgba(255, 253, 247, .95);
+    color: var(--emerald);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 16px -8px rgba(13, 74, 61, .6);
+}
+.lang-switch a:hover, .lang-switch a:focus-visible { background: #fff; outline: none; box-shadow: 0 0 0 3px var(--gold-2); }
+
+/* ---------- Amharic ---------- */
+html[lang="am"] body,
+html[lang="am"] .names,
+html[lang="am"] h1, html[lang="am"] h2 {
+    font-family: 'Noto Sans Ethiopic', 'Cormorant Garamond', Georgia, sans-serif;
+}
+html[lang="am"] body { line-height: 1.7; }
+html[lang="am"] .names { font-weight: 700; line-height: 1.25; }
+html[lang="am"] .section h2 { font-weight: 600; }
+html[lang="am"] .btn, html[lang="am"] .lang-switch a { font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif; }
+html[lang="am"] .countdown span { letter-spacing: 0; text-transform: none; font-family: 'Noto Sans Ethiopic', sans-serif; }
+
+/* ---------- Buttons and rows ---------- */
+.btn-block { width: 100%; }
+.btn-arabic { font-size: 18px; font-family: 'Amiri', serif; }
+.btn-row-left { justify-content: flex-start; }
+.btn-row { margin-top: 18px; }
+.btn { max-width: 100%; text-align: center; white-space: normal; }
+.rsvp-cta .btn-primary {
+    width: min(100%, 380px);
+    padding: 15px 24px;
+    font-size: clamp(17px, 4vw, 20px);
+    line-height: 1.3;
+    flex-wrap: wrap;
+}
+
+/* ---------- Countdown ---------- */
+.countdown { gap: clamp(6px, 2vw, 10px); max-width: 440px; }
+.countdown strong { font-size: clamp(22px, 6vw, 30px); }
+.countdown span { font-size: clamp(11px, 2.6vw, 14px); }
+
+/* ---------- Status box (attendance) ---------- */
+.status-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 16px 22px;
+    font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(15px, 3.8vw, 17px);
+    font-weight: 600;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--line);
+}
+.status-icon {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+}
+.status-ok { background: #e6f4ec; color: var(--ok); }
+.status-ok .status-icon { background: var(--ok); }
+.status-pending { background: #fdf4e0; color: #7a5a14; }
+.status-pending .status-icon { background: var(--gold); }
+
+/* ---------- QR pass section ---------- */
+.pass-section {
+    background: linear-gradient(180deg, #fffdf7, #f6eed9);
+    text-align: center;
+}
+.pass-section .ticket-name { margin-top: 4px; font-size: clamp(26px, 7vw, 34px); }
+.pass-title { font-size: clamp(22px, 5.5vw, 26px); color: var(--emerald); margin: 26px 0 0; font-weight: 600; }
+#qr-box {
+    display: inline-block;
+    max-width: 100%;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin: 14px 0 8px;
+}
+#qr-box img, #qr-box canvas { display: block; max-width: 100%; height: auto; }
+.pass-note { font-size: clamp(16px, 4vw, 18px); color: var(--muted); margin: 6px auto 0; max-width: 460px; }
+.pass-section .btn-primary { width: min(100%, 360px); }
+
+/* ---------- Badges ---------- */
+.badge-warn { background: #fdf4e0; color: #7a5a14; border: 1px solid #ecd49a; }
+.badge { max-width: 100%; flex-wrap: wrap; justify-content: center; text-align: center; }
+
+/* ---------- Verify page ---------- */
+.verify-name { font-size: clamp(26px, 7vw, 36px); }
+.verify-sub { margin: 4px 0 8px; }
+.verify-invalid-title { font-size: clamp(22px, 5.5vw, 28px); color: var(--danger); margin: 10px 0; }
+.welcome-arabic { font-size: clamp(22px, 5vw, 26px); color: var(--emerald); margin-top: 18px; }
+.ticket-body { padding: clamp(26px, 6vw, 36px) clamp(18px, 5vw, 28px) clamp(24px, 5vw, 32px); }
+.ticket-name { font-size: clamp(26px, 7vw, 36px); }
+.notice-bismillah { font-size: clamp(22px, 5vw, 26px); color: var(--emerald); margin: 0 0 8px; }
+.notice-title { font-size: clamp(22px, 5.5vw, 28px); color: var(--emerald); margin: 6px 0 10px; }
+
+/* ---------- Modal ---------- */
+.modal { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
+.modal-box { max-width: min(440px, 100%); padding: 26px clamp(18px, 5vw, 24px) 22px; }
+.modal-box h2 { font-size: clamp(22px, 5.5vw, 26px); }
+.modal-arabic { font-family: 'Amiri', serif; }
+.modal-box input, .modal-box textarea { font-size: 16px; /* prevents iOS zoom */ }
+.modal-box textarea { min-height: 72px; }
+
+/* ---------- Forms ---------- */
+input, textarea, select { font-size: 16px; }
+.checkbox-row { display: flex; gap: 10px; align-items: center; font-size: 17px; cursor: pointer; font-family: 'Inter', sans-serif; }
+.checkbox-row input { width: 20px; height: 20px; flex: 0 0 auto; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.meta-line { font-family: 'Inter', sans-serif; font-size: 15px; color: var(--muted); margin: 0 0 10px; line-height: 1.6; }
+.meta-line strong { color: var(--ink); }
+
+/* ---------- Admin ---------- */
+.admin-top { position: sticky; top: 0; z-index: 40; }
+.admin-top nav { display: flex; flex-wrap: wrap; gap: 4px 0; }
+.admin-top nav a { margin-left: 12px; }
+.admin-wrap { padding: 20px 14px 60px; }
+.admin-wrap h1 { font-size: clamp(28px, 6vw, 34px); }
+.panel { padding: clamp(16px, 4vw, 20px); }
+.stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.stat strong { font-size: clamp(24px, 6vw, 30px); word-break: break-word; }
+.toolbar { align-items: stretch; }
+.toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.search-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.search-form input[type="search"] { width: min(260px, 100%); font-size: 15px; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.inline-form { display: inline; margin: 0; }
+.pill-warn { background: #fdf4e0; color: #7a5a14; }
+.empty-cell { text-align: center; color: var(--muted); padding: 24px; }
+.guest-table td.wrap-cell { white-space: normal; min-width: 160px; }
+
+/* Admin table becomes stacked cards on small screens */
+@media (max-width: 760px) {
+    .guest-table thead { display: none; }
+    .guest-table, .guest-table tbody, .guest-table tr, .guest-table td { display: block; width: 100%; }
+    .guest-table tr {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        background: #fff;
+    }
+    .guest-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        border-bottom: 1px dashed #efe6cf;
+        padding: 8px 0;
+        white-space: normal;
+        text-align: right;
+    }
+    .guest-table td:last-child { border-bottom: 0; }
+    .guest-table td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        color: var(--muted);
+        text-align: left;
+        flex: 0 0 auto;
+    }
+    .guest-table td[data-label="Actions"] { display: block; text-align: left; }
+    .guest-table td[data-label="Actions"]::before { display: block; margin-bottom: 6px; }
+    .guest-table td[data-label="#"] { display: none; }
+    .row-actions .btn { flex: 1 1 auto; }
+    .row-actions .inline-form { flex: 1 1 auto; }
+    .row-actions .inline-form .btn { width: 100%; }
+}
+
+/* ---------- Tablets and up: a little more room ---------- */
+@media (min-width: 900px) {
+    .wrap { max-width: 720px; }
+    .card { border-radius: 22px; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .lang-switch { top: 8px; right: 8px; }
+    .lang-switch a { padding: 6px 11px; font-size: 13px; }
+    .hosts { font-size: clamp(16px, 4.4vw, 19px); }
+    .names .amp { font-size: clamp(26px, 7vw, 34px); }
+    .countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .section .btn-row .btn { width: 100%; }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .toolbar-actions { width: 100%; }
+    .toolbar-actions .btn, .search-form .btn { width: 100%; }
+    .search-form input[type="search"] { width: 100%; }
+    .admin-top .inner { justify-content: center; text-align: center; }
+    .admin-top nav a { margin: 0 8px; }
+    .link-box { font-size: 13px; }
+}
+
+/* ---------- Very small phones ---------- */
+@media (max-width: 360px) {
+    .names { font-size: 34px; }
+    .countdown { gap: 6px; }
+    .countdown div { padding: 10px 2px; }
+    .countdown strong { font-size: 20px; }
+    .countdown span { font-size: 10px; }
+    .btn { font-size: 15px; padding: 11px 16px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+    .btn:hover { transform: none; }
+}
