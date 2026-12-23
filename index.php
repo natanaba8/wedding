@@ -86,6 +86,10 @@ page_start(
                 <input type="tel" name="phone" maxlength="16" required inputmode="numeric" autocomplete="tel" pattern="\+?[0-9]{8,15}" placeholder="+60123456789">
                 <p class="hint"><?= e(t('hint_phone')) ?></p>
             </label>
+            <div class="modal-notice" role="note">
+                <p class="modal-notice-am"><?= e(t('pass_one_am')) ?></p>
+                <p class="modal-notice-en"><?= e(t('pass_one_en')) ?></p>
+            </div>
             <p class="form-error" role="alert" hidden></p>
             <button class="btn btn-primary btn-block" type="submit"><?= e(t('rsvp_button')) ?></button>
         </form>

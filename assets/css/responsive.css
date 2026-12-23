@@ -192,6 +192,61 @@ html[lang="am"] .countdown span { letter-spacing: 0; text-transform: none; font-
 .pass-download { width: min(100%, 340px); }
 .pass-name { font-size: 20px; margin: 4px 0; overflow-wrap: anywhere; }
 
+/* Notice inside the "Confirm your attendance" form */
+.modal-notice {
+    margin: 4px 0 14px;
+    padding: 10px 12px;
+    background: #fbf3f3;
+    border: 1px solid #efd3d0;
+    border-radius: 12px;
+    text-align: center;
+}
+.modal-notice p { margin: 2px 0; }
+.modal-notice-am {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #9a1b1b;
+    line-height: 1.6;
+}
+.modal-notice-en {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #9a1b1b;
+}
+
+/* Caption under the QR code: phone number and the single-use notice */
+.pass-section .pass-caption {
+    margin: 14px auto 0;
+    padding: 10px 12px;
+    max-width: 380px;
+    background: #fbf3f3;
+    border: 1px solid #efd3d0;
+    border-radius: 12px;
+}
+.pass-caption p { margin: 2px 0; }
+.pass-caption-phone {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: .5px;
+}
+.pass-caption-am {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(14px, 3.8vw, 16px);
+    font-weight: 700;
+    color: #9a1b1b;
+    line-height: 1.6;
+}
+.pass-caption-en {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(16px, 4.2vw, 18px);
+    font-weight: 700;
+    color: #9a1b1b;
+}
+
 /* ---------- Badges ---------- */
 .badge-warn { background: #fdf4e0; color: #7a5a14; border: 1px solid #ecd49a; }
 .badge { max-width: 100%; flex-wrap: wrap; justify-content: center; text-align: center; }

@@ -8,7 +8,7 @@ require __DIR__ . '/includes/invitation.php';
 $token = (string)($_GET['t'] ?? '');
 $guest = null;
 if (preg_match('/^[a-f0-9]{32}$/', $token)) {
-    $stmt = db()->prepare('SELECT name, token, companions, downloaded_at FROM guests WHERE token = ?');
+    $stmt = db()->prepare('SELECT name, phone, token, companions, downloaded_at FROM guests WHERE token = ?');
     $stmt->execute([$token]);
     $guest = $stmt->fetch() ?: null;
 }
@@ -40,6 +40,7 @@ page_start(t('ticket_title'), '', 'ticket');
             data-token="<?= e($guest['token']) ?>"
             data-endpoint="<?= e(app_url('api/download.php')) ?>"
             data-guest="<?= e($guest['name']) ?>"
+            data-phone="<?= e('+' . $guest['phone']) ?>"
             data-couple="<?= e($couple) ?>"
             data-date="<?= e($when ? fmt_datetime($when) : '') ?>"
             data-venue="<?= e(content('venue_name')) ?>">
@@ -49,6 +50,13 @@ page_start(t('ticket_title'), '', 'ticket');
             <div class="pass-ticket">
                 <div id="qr-box" aria-label="<?= e(t('pass_section_title')) ?>">
                     <noscript><p class="meta"><?= e(t('no_js')) ?></p></noscript>
+                </div>
+
+                <!-- Caption: phone number and the single-use notice -->
+                <div class="pass-caption">
+                    <p class="pass-caption-phone">+<?= e($guest['phone']) ?></p>
+                    <p class="pass-caption-am"><?= e(t('pass_one_am')) ?></p>
+                    <p class="pass-caption-en"><?= e(t('pass_one_en')) ?></p>
                 </div>
 
                 <div class="pass-people">

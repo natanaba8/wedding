@@ -233,14 +233,17 @@
             if (qrSrc) { ctx.drawImage(qrSrc, x, y, qrSize, qrSize); }
 
             var qrBottom = qrTop + qrSize;
+            // Caption: phone number, note, then the single-use notice in Amharic and English.
+            ctx.fillStyle = '#1f2d28';
+            fitText(ctx, passSection.getAttribute('data-phone') || '', W - 120, 30, 'bold', fontStack, W / 2, qrBottom + 62);
+
             ctx.fillStyle = '#66766f';
             ctx.font = '26px ' + fontStack;
-            ctx.fillText(S.pass_canvas_note || 'Scan at the entrance', W / 2, qrBottom + 60);
+            ctx.fillText(S.pass_canvas_note || 'Scan at the entrance', W / 2, qrBottom + 108);
 
-            // Single-use notice: Amharic and English, always both.
             ctx.fillStyle = '#9a1b1b';
-            fitText(ctx, S.pass_one_am || '', W - 120, 30, 'bold', fontStack, W / 2, qrBottom + 118);
-            fitText(ctx, S.pass_one_en || '', W - 120, 30, 'bold', fontStack, W / 2, qrBottom + 166);
+            fitText(ctx, S.pass_one_am || '', W - 120, 30, 'bold', fontStack, W / 2, qrBottom + 160);
+            fitText(ctx, S.pass_one_en || '', W - 120, 30, 'bold', fontStack, W / 2, qrBottom + 206);
             return c;
         };
 
