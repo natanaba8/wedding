@@ -83,13 +83,8 @@ page_start(
             </label>
             <label class="field">
                 <span><?= e(t('label_phone')) ?></span>
-                <input type="tel" name="phone" maxlength="24" required inputmode="tel" autocomplete="tel" placeholder="+60 12 345 6789">
+                <input type="tel" name="phone" maxlength="16" required inputmode="numeric" autocomplete="tel" pattern="\+?[0-9]{8,15}" placeholder="+60123456789">
                 <p class="hint"><?= e(t('hint_phone')) ?></p>
-            </label>
-            <label class="field">
-                <span><?= e(t('label_companions')) ?></span>
-                <textarea name="companions" maxlength="1000" rows="3" placeholder="Fatima Ahmed&#10;Yusuf Ali"></textarea>
-                <p class="hint"><?= e(t('hint_companions')) ?></p>
             </label>
             <p class="form-error" role="alert" hidden></p>
             <button class="btn btn-primary btn-block" type="submit"><?= e(t('rsvp_button')) ?></button>

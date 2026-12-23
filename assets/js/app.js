@@ -52,6 +52,13 @@
         document.querySelectorAll('[data-open-rsvp]').forEach(function (btn) {
             btn.addEventListener('click', openModal);
         });
+
+        // Phone: digits only, with an optional leading "+" for the country code.
+        var phoneInput = form.elements.namedItem('phone');
+        phoneInput.addEventListener('input', function () {
+            var v = phoneInput.value;
+            phoneInput.value = (v.charAt(0) === '+' ? '+' : '') + v.replace(/\D/g, '');
+        });
         modal.querySelectorAll('[data-close]').forEach(function (btn) {
             btn.addEventListener('click', closeModal);
         });
@@ -70,7 +77,7 @@
             var name = form.elements.namedItem('name').value.trim();
             var phone = form.elements.namedItem('phone').value.trim();
             if (name.length < 2) { return showError(S.err_name); }
-            if (phone.replace(/\D/g, '').length < 8) { return showError(S.err_phone); }
+            if (!/^\+?\d{8,15}$/.test(phone)) { return showError(S.err_phone); }
 
             submitBtn.disabled = true;
             submitBtn.textContent = S.please_wait;
@@ -167,7 +174,7 @@
             var afterNames = namesTop + names.length * lineH + 20;
             var qrSize = 380;
             var qrTop = afterNames + 110;
-            var H = qrTop + qrSize + 150;
+            var H = qrTop + qrSize + 270;
 
             var c = document.createElement('canvas');
             c.width = W; c.height = H;
@@ -225,9 +232,15 @@
             ctx.strokeRect(x - 20, y - 20, qrSize + 40, qrSize + 40);
             if (qrSrc) { ctx.drawImage(qrSrc, x, y, qrSize, qrSize); }
 
+            var qrBottom = qrTop + qrSize;
             ctx.fillStyle = '#66766f';
             ctx.font = '26px ' + fontStack;
-            ctx.fillText(S.pass_canvas_note || 'Scan at the entrance', W / 2, H - 90);
+            ctx.fillText(S.pass_canvas_note || 'Scan at the entrance', W / 2, qrBottom + 60);
+
+            // Single-use notice: Amharic and English, always both.
+            ctx.fillStyle = '#9a1b1b';
+            fitText(ctx, S.pass_one_am || '', W - 120, 30, 'bold', fontStack, W / 2, qrBottom + 118);
+            fitText(ctx, S.pass_one_en || '', W - 120, 30, 'bold', fontStack, W / 2, qrBottom + 166);
             return c;
         };
 

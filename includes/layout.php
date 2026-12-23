@@ -48,7 +48,7 @@ function i18n_script(): string
         'please_wait', 'err_name', 'err_phone', 'err_companion', 'err_network', 'err_generic',
         'rsvp_button', 'download_pass', 'download_again', 'status_confirmed', 'pass_saved',
         'countdown_done', 'days', 'hours', 'minutes', 'seconds', 'pass_canvas_title',
-        'pass_canvas_note', 'attending', 'pass_attending', 'wedding_of',
+        'pass_canvas_note', 'attending', 'pass_attending', 'wedding_of', 'pass_one_en', 'pass_one_am',
     ];
     $strings = [];
     foreach ($keys as $k) {

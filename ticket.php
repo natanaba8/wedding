@@ -22,7 +22,6 @@ $verifyUrl  = app_url('verify.php?t=' . $guest['token']);
 $when       = wedding_datetime();
 $confirmed  = !empty($guest['downloaded_at']);
 $couple     = content('groom_name') . ' & ' . content('bride_name');
-$companions = array_values(array_filter(array_map('trim', explode("\n", (string)$guest['companions']))));
 
 page_start(t('ticket_title'), '', 'ticket');
 ?>
@@ -41,7 +40,6 @@ page_start(t('ticket_title'), '', 'ticket');
             data-token="<?= e($guest['token']) ?>"
             data-endpoint="<?= e(app_url('api/download.php')) ?>"
             data-guest="<?= e($guest['name']) ?>"
-            data-companions="<?= e(implode("\n", $companions)) ?>"
             data-couple="<?= e($couple) ?>"
             data-date="<?= e($when ? fmt_datetime($when) : '') ?>"
             data-venue="<?= e(content('venue_name')) ?>">
@@ -57,9 +55,6 @@ page_start(t('ticket_title'), '', 'ticket');
                     <p class="pass-label"><?= e(t('pass_attending')) ?></p>
                     <ul class="pass-names">
                         <li class="pass-primary"><?= e($guest['name']) ?></li>
-                        <?php foreach ($companions as $person): ?>
-                            <li><?= e($person) ?></li>
-                        <?php endforeach; ?>
                     </ul>
                 </div>
             </div>

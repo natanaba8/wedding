@@ -38,6 +38,9 @@ const STRINGS = [
     'hint_companions'       => ['One name per line. Everyone listed is shown on your entry pass.', 'በእያንዳንዱ መስመር አንድ ስም። ሁሉም በመግቢያ ማለፊያዎ ላይ ይታያሉ።'],
     'err_companion'         => ['Each name must be 2–80 characters, and you can add up to 10 names.', 'እያንዳንዱ ስም ከ2 እስከ 80 ፊደላት መሆን አለበት፤ እስከ 10 ስሞች ይፈቀዳሉ።'],
     'pass_attending'        => ['Attending', 'የሚገኙ'],
+    // Printed on the downloaded pass: both languages are always shown.
+    'pass_one_en'           => ['This entry is for one person only!', 'This entry is for one person only!'],
+    'pass_one_am'           => ['ይሄ መግቢያ ለአንድ ሰው ብቻ ነው ሚያገለግለው !', 'ይሄ መግቢያ ለአንድ ሰው ብቻ ነው ሚያገለግለው !'],
     'close'                 => ['Close', 'ዝጋ'],
     'please_wait'           => ['Please wait...', 'እባክዎ ይጠብቁ...'],
     'err_name'              => ['Please enter your full name.', 'እባክዎ ሙሉ ስምዎን ያስገቡ።'],

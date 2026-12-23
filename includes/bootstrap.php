@@ -301,10 +301,13 @@ function app_url(string $path = ''): string
     return app_base_url() . '/' . ltrim($path, '/');
 }
 
-/** Normalise a phone number to digits only (with country code). Returns null if invalid. */
+/**
+ * Phone number: digits only, with an optional leading "+" for the country code.
+ * Returns the digits (8-15), or null if anything else is in it (letters, spaces, symbols).
+ */
 function normalize_phone(string $raw): ?string
 {
-    $p = preg_replace('/[\s\-\(\)\.]/', '', trim($raw)) ?? '';
+    $p = trim($raw);
     if (str_starts_with($p, '+')) {
         $p = substr($p, 1);
     } elseif (str_starts_with($p, '00')) {

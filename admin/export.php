@@ -14,7 +14,7 @@ header('Cache-Control: no-store');
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF");
 fputcsv($out, [
-    'ID', 'Name', 'Phone', 'Attending with (other names)', 'Registered', 'Pass downloaded (confirmed)',
+    'ID', 'Name', 'Phone', 'Registered', 'Pass downloaded (confirmed)',
     'Checked in', 'Scan count', 'Last scanned', 'Ticket link',
 ]);
 
@@ -24,7 +24,6 @@ foreach ($stmt as $g) {
         $g['id'],
         $g['name'],
         '+' . $g['phone'],
-        str_replace("\n", ', ', $g['companions']),
         $g['created_at'],
         $g['downloaded_at'] ?? 'No',
         $g['checked_in'] ? 'Yes' : 'No',

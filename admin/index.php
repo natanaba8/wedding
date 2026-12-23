@@ -42,10 +42,10 @@ $totals = $pdo->query(
 
 if ($q !== '') {
     $stmt = $pdo->prepare(
-        'SELECT * FROM guests WHERE name LIKE ? OR phone LIKE ? OR companions LIKE ? ORDER BY created_at DESC'
+        'SELECT * FROM guests WHERE name LIKE ? OR phone LIKE ? ORDER BY created_at DESC'
     );
     $like = '%' . $q . '%';
-    $stmt->execute([$like, $like, $like]);
+    $stmt->execute([$like, $like]);
 } else {
     $stmt = $pdo->query('SELECT * FROM guests ORDER BY created_at DESC');
 }
@@ -113,7 +113,6 @@ admin_start('Guests', 'dashboard');
                     <th>#</th>
                     <th>Name</th>
                     <th>Phone</th>
-                    <th>Attending with</th>
                     <th>Registered</th>
                     <th>Pass</th>
                     <th>Check-in</th>
@@ -130,7 +129,6 @@ admin_start('Guests', 'dashboard');
                     <td data-label="#"><?= count($guests) - $i ?></td>
                     <td data-label="Name"><strong><?= e($g['name']) ?></strong></td>
                     <td data-label="Phone"><?= e('+' . $g['phone']) ?></td>
-                    <td data-label="Attending with" class="wrap-cell"><?= $g['companions'] !== '' ? nl2br(e($g['companions'])) : '—' ?></td>
                     <td data-label="Registered"><?= e($g['created_at']) ?></td>
                     <td data-label="Pass">
                         <?php if (!empty($g['downloaded_at'])): ?>
